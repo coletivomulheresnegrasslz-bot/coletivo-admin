@@ -1,0 +1,128 @@
+/* ============================================================
+   PAINEL EDITORIAL - COLETIVO MULHERES NEGRAS DA PERIFERIA
+   Design System Oficial (Casa das Pretas)
+   Fontes: Montserrat (Títulos/UI) & Raleway (Textos)
+   ============================================================ */
+
+:root {
+  /* Paleta Oficial do Coletivo */
+  --cmn-yellow-main: #F2B705;
+  --cmn-yellow-light: #F6C31D;
+  --cmn-yellow-soft: #FFF3D1;
+  --cmn-orange: #E85D04;
+  --cmn-terracotta: #C94C24;
+  --cmn-green: #5E7D32;
+  --cmn-green-soft: #EEF4E8;
+  --cmn-danger: #B42318;
+  --cmn-danger-soft: #FEF3F2;
+
+  /* Neutros e Superfícies */
+  --cmn-offwhite: #F8F1E5;
+  --cmn-offwhite-alt: #F5F2ED;
+  --cmn-card: #FFFDF9;
+  --cmn-white: #FFFFFF;
+  --cmn-espresso: #17130F;
+  --cmn-espresso-soft: #262019;
+  --cmn-charcoal: #383127;
+  --cmn-dark: #15130F;
+
+  /* Textos */
+  --cmn-text-dark: #15130F;
+  --cmn-text-muted: #4A443A;
+  --cmn-text-subtle: #756D60;
+  --cmn-text-on-dark: #F8F1E5;
+
+  /* Bordas */
+  --cmn-border: rgba(21, 19, 15, 0.1);
+  --cmn-border-warm: rgba(232, 93, 4, 0.18);
+
+  /* Tipografia */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Raleway', sans-serif;
+
+  /* Transições */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: light;
+  background-color: var(--cmn-offwhite);
+  color: var(--cmn-dark);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+  background-color: var(--cmn-offwhite);
+  color: var(--cmn-dark);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cmn-orange);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--cmn-yellow-main);
+  color: var(--cmn-dark);
+}
