@@ -42,13 +42,20 @@ export async function createNews(news, imageFile) {
 
         if (userError) throw userError
 
+        const publicationType =
+            news.publication_type === 'internal' ? 'internal' : 'external'
+        const isInternal = publicationType === 'internal'
+
         const { data, error } = await supabase
             .from('news')
             .insert({
+                publication_type: publicationType,
                 title: news.title,
                 source: news.source,
                 category: news.category,
-                url: news.url,
+                url: isInternal ? null : news.url,
+                subtitle: isInternal ? news.subtitle || null : null,
+                content: isInternal ? news.content : null,
                 published_on: news.published_on,
                 status: news.status || 'draft',
                 created_by: userData.user.id,
@@ -82,11 +89,18 @@ export async function updateNews(id, news, imageFile) {
 
         if (fetchError) throw fetchError
 
+        const publicationType =
+            news.publication_type === 'internal' ? 'internal' : 'external'
+        const isInternal = publicationType === 'internal'
+
         const updates = {
+            publication_type: publicationType,
             title: news.title,
             source: news.source,
             category: news.category,
-            url: news.url,
+            url: isInternal ? null : news.url,
+            subtitle: isInternal ? news.subtitle || null : null,
+            content: isInternal ? news.content : null,
             published_on: news.published_on,
             status: news.status,
             ...newImagePaths,

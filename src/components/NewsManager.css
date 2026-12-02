@@ -134,6 +134,7 @@
 
 .news-manager__field input,
 .news-manager__field select,
+.news-manager__field textarea,
 .news-manager__filters input,
 .news-manager__filters select {
     width: 100%;
@@ -149,8 +150,15 @@
     font-size: 13px;
 }
 
+.news-manager__field textarea {
+    min-height: 220px;
+    line-height: 1.65;
+    resize: vertical;
+}
+
 .news-manager__field input:focus,
 .news-manager__field select:focus,
+.news-manager__field textarea:focus,
 .news-manager__filters input:focus,
 .news-manager__filters select:focus {
     border-color: #92704c;
@@ -276,6 +284,23 @@
 .news-manager__status--draft {
     background: #f3eee5;
     color: #8b6b3e;
+}
+
+.news-manager__type {
+    border-radius: 20px;
+    padding: 4px 9px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.news-manager__type--internal {
+    background: #fff3d1;
+    color: #8a4b08;
+}
+
+.news-manager__type--external {
+    background: #f2f0ec;
+    color: #5e574e;
 }
 
 .news-manager__item-content h3 {

@@ -10,6 +10,11 @@ import {
 } from '../lib/newsService'
 import './NewsManager.css'
 
+const PUBLICATION_TYPES = [
+    { value: 'external', label: 'Notícia externa' },
+    { value: 'internal', label: 'Publicação própria' },
+]
+
 const CATEGORIES = [
     'Reportagens',
     'Entrevistas',
@@ -19,7 +24,10 @@ const CATEGORIES = [
 ]
 
 const EMPTY_FORM = {
+    publication_type: 'external',
     title: '',
+    subtitle: '',
+    content: '',
     source: '',
     category: 'Reportagens',
     url: '',
@@ -139,8 +147,8 @@ export default function NewsManager() {
 
             const matchesSearch =
                 !searchText ||
-                item.title.toLowerCase().includes(searchText) ||
-                item.source.toLowerCase().includes(searchText)
+                (item.title || '').toLowerCase().includes(searchText) ||
+                (item.source || '').toLowerCase().includes(searchText)
 
             return matchesFilter && matchesSearch
         })
@@ -153,6 +161,8 @@ export default function NewsManager() {
     const draftCount = news.filter(
         (item) => item.status === 'draft'
     ).length
+
+    const isInternal = form.publication_type === 'internal'
 
     function handleChange(event) {
         const { name, value } = event.target
@@ -174,12 +184,16 @@ export default function NewsManager() {
         setEditingId(item.id)
 
         setForm({
-            title: item.title,
-            source: item.source,
-            category: item.category,
-            url: item.url,
-            published_on: item.published_on,
-            status: item.status,
+            publication_type:
+                item.publication_type === 'internal' ? 'internal' : 'external',
+            title: item.title || '',
+            subtitle: item.subtitle || '',
+            content: item.content || '',
+            source: item.source || '',
+            category: item.category || 'Reportagens',
+            url: item.url || '',
+            published_on: item.published_on || '',
+            status: item.status || 'draft',
         })
 
         setImageFile(null)
@@ -199,37 +213,66 @@ export default function NewsManager() {
         setError('')
         setSuccess('')
 
-        if (form.title.trim().length < 5) {
+        const publicationType = form.publication_type
+
+        if (!['external', 'internal'].includes(publicationType)) {
+            setError('Selecione um tipo de publicação válido.')
+            return
+        }
+
+        const isInternalPublication = publicationType === 'internal'
+        const trimmedTitle = form.title.trim()
+        const trimmedSubtitle = form.subtitle.trim()
+        const trimmedContent = form.content.trim()
+        const trimmedSource = form.source.trim()
+        const trimmedCategory = form.category.trim()
+        const trimmedUrl = form.url.trim()
+
+        if (trimmedTitle.length < 5) {
             setError('O título precisa ter pelo menos 5 caracteres.')
             return
         }
 
-        if (form.title.trim().length > 200) {
+        if (trimmedTitle.length > 200) {
             setError('O título pode ter no máximo 200 caracteres.')
             return
         }
 
-        if (form.source.trim().length < 2) {
+        if (trimmedSource.length < 2) {
             setError('Informe uma fonte com pelo menos 2 caracteres.')
             return
         }
 
-        if (form.source.trim().length > 120) {
+        if (trimmedSource.length > 120) {
             setError('A fonte pode ter no máximo 120 caracteres.')
             return
         }
 
-        if (!/^https?:\/\/[^\s]+$/i.test(form.url.trim())) {
-            setError('Informe uma URL válida começando com http:// ou https://.')
-            return
+        if (isInternalPublication) {
+            if (trimmedSubtitle.length > 300) {
+                setError('O subtítulo pode ter no máximo 300 caracteres.')
+                return
+            }
+
+            if (!trimmedContent) {
+                setError('Informe o texto da publicação.')
+                return
+            }
+        } else {
+            if (!/^https?:\/\/[^\s]+$/i.test(trimmedUrl)) {
+                setError(
+                    'Informe uma URL válida começando com http:// ou https://.'
+                )
+                return
+            }
+
+            if (trimmedUrl.length > 600) {
+                setError('A URL pode ter no máximo 600 caracteres.')
+                return
+            }
         }
 
-        if (form.url.trim().length > 600) {
-            setError('A URL pode ter no máximo 600 caracteres.')
-            return
-        }
-
-        if (form.category.length > 40) {
+        if (trimmedCategory.length > 40) {
             setError('A categoria pode ter no máximo 40 caracteres.')
             return
         }
@@ -248,11 +291,15 @@ export default function NewsManager() {
 
         try {
             const payload = {
-                ...form,
-                title: form.title.trim(),
-                source: form.source.trim(),
-                category: form.category.trim(),
-                url: form.url.trim(),
+                publication_type: publicationType,
+                title: trimmedTitle,
+                subtitle: isInternalPublication ? trimmedSubtitle || null : null,
+                content: isInternalPublication ? trimmedContent : null,
+                source: trimmedSource,
+                category: trimmedCategory,
+                url: isInternalPublication ? null : trimmedUrl,
+                published_on: form.published_on,
+                status: form.status,
             }
 
             if (editingId) {
@@ -430,6 +477,22 @@ export default function NewsManager() {
                 <form onSubmit={handleSubmit}>
                     <div className="news-manager__form-grid">
                         <label className="news-manager__field news-manager__field--full">
+                            <span>Tipo de publicação *</span>
+                            <select
+                                name="publication_type"
+                                value={form.publication_type}
+                                onChange={handleChange}
+                                required
+                            >
+                                {PUBLICATION_TYPES.map((type) => (
+                                    <option key={type.value} value={type.value}>
+                                        {type.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+
+                        <label className="news-manager__field news-manager__field--full">
                             <span>Título da notícia *</span>
                             <input
                                 name="title"
@@ -441,13 +504,30 @@ export default function NewsManager() {
                             />
                         </label>
 
+                        {isInternal && (
+                            <label className="news-manager__field news-manager__field--full">
+                                <span>Subtítulo</span>
+                                <input
+                                    name="subtitle"
+                                    value={form.subtitle}
+                                    onChange={handleChange}
+                                    placeholder="Resumo ou linha fina opcional da publicação"
+                                    maxLength={300}
+                                />
+                            </label>
+                        )}
+
                         <label className="news-manager__field">
                             <span>Fonte *</span>
                             <input
                                 name="source"
                                 value={form.source}
                                 onChange={handleChange}
-                                placeholder="Ex.: Agência Brasil"
+                                placeholder={
+                                    isInternal
+                                        ? 'Ex.: Coletivo Mulheres Negras'
+                                        : 'Ex.: Agência Brasil'
+                                }
                                 maxLength={120}
                                 required
                             />
@@ -469,18 +549,32 @@ export default function NewsManager() {
                             </select>
                         </label>
 
-                        <label className="news-manager__field news-manager__field--full">
-                            <span>Link da matéria *</span>
-                            <input
-                                type="url"
-                                name="url"
-                                value={form.url}
-                                onChange={handleChange}
-                                placeholder="https://..."
-                                maxLength={600}
-                                required
-                            />
-                        </label>
+                        {isInternal ? (
+                            <label className="news-manager__field news-manager__field--full">
+                                <span>Texto da publicação *</span>
+                                <textarea
+                                    name="content"
+                                    value={form.content}
+                                    onChange={handleChange}
+                                    placeholder="Escreva o texto completo da publicação..."
+                                    rows={10}
+                                    required
+                                />
+                            </label>
+                        ) : (
+                            <label className="news-manager__field news-manager__field--full">
+                                <span>Link da matéria *</span>
+                                <input
+                                    type="url"
+                                    name="url"
+                                    value={form.url}
+                                    onChange={handleChange}
+                                    placeholder="https://..."
+                                    maxLength={600}
+                                    required
+                                />
+                            </label>
+                        )}
 
                         <label className="news-manager__field">
                             <span>Data de publicação *</span>
@@ -620,6 +714,18 @@ export default function NewsManager() {
                                                     : 'Rascunho'}
                                             </span>
 
+                                            <span
+                                                className={
+                                                    item.publication_type === 'internal'
+                                                        ? 'news-manager__type news-manager__type--internal'
+                                                        : 'news-manager__type news-manager__type--external'
+                                                }
+                                            >
+                                                {item.publication_type === 'internal'
+                                                    ? 'Publicação própria'
+                                                    : 'Notícia externa'}
+                                            </span>
+
                                             <span>{item.category}</span>
                                             <span>{formatDate(item.published_on)}</span>
                                         </div>
@@ -655,13 +761,16 @@ export default function NewsManager() {
                                                 Excluir
                                             </button>
 
-                                            <a
-                                                href={item.url}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                            >
-                                                Ver matéria
-                                            </a>
+                                            {item.publication_type !== 'internal' &&
+                                                item.url && (
+                                                    <a
+                                                        href={item.url}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                    >
+                                                        Ver matéria
+                                                    </a>
+                                                )}
                                         </div>
                                     </div>
                                 </article>
