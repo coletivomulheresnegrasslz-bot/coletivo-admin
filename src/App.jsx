@@ -1,8 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useAuth } from './context/AuthContext'
 import logoBranca from './assets/logomarca.png'
 import logoPreta from './assets/logo-preta.png'
-import casaDasPretasHero from './assets/casa-das-pretas-hero.webp'
 import './App.css'
 
 const NAV_SECTIONS = [
@@ -143,6 +142,15 @@ function MenuIcon() {
   )
 }
 
+function CloseIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="18" x2="6" y1="6" y2="18" />
+      <line x1="6" x2="18" y1="6" y2="18" />
+    </svg>
+  )
+}
+
 function NewspaperIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -175,6 +183,19 @@ export default function App() {
 
   const [activeSection, setActiveSection] = useState('visao-geral')
   const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen])
 
   async function handleLogin(event) {
     event.preventDefault()
@@ -223,11 +244,21 @@ export default function App() {
           aria-label="Navegação do painel administrativo"
         >
           <div className="cmn-dash__sidebar-top">
-            <img
-              src={logoBranca}
-              alt="Coletivo Mulheres Negras da Periferia"
-              className="cmn-dash__logo"
-            />
+            <div className="cmn-dash__sidebar-brand-row">
+              <img
+                src={logoBranca}
+                alt="Coletivo Mulheres Negras da Periferia"
+                className="cmn-dash__logo"
+              />
+              <button
+                type="button"
+                className="cmn-dash__sidebar-close"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Fechar menu lateral"
+              >
+                <CloseIcon />
+              </button>
+            </div>
             <span className="cmn-dash__env-badge">Casa das Pretas • Admin</span>
           </div>
 
@@ -237,9 +268,8 @@ export default function App() {
               <button
                 key={item.id}
                 type="button"
-                className={`cmn-dash__nav-btn${
-                  activeSection === item.id ? ' cmn-dash__nav-btn--active' : ''
-                }`}
+                className={`cmn-dash__nav-btn${activeSection === item.id ? ' cmn-dash__nav-btn--active' : ''
+                  }`}
                 onClick={() => {
                   setActiveSection(item.id)
                   setMenuOpen(false)
@@ -248,9 +278,8 @@ export default function App() {
                 <span className="cmn-dash__nav-left">{item.label}</span>
                 {item.tag && (
                   <span
-                    className={`cmn-dash__nav-tag${
-                      item.isNext ? ' cmn-dash__nav-tag--next' : ''
-                    }`}
+                    className={`cmn-dash__nav-tag${item.isNext ? ' cmn-dash__nav-tag--next' : ''
+                      }`}
                   >
                     {item.tag}
                   </span>
@@ -287,6 +316,7 @@ export default function App() {
                 className="cmn-dash__mobile-menu-btn"
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label="Abrir menu lateral"
+                aria-expanded={menuOpen}
               >
                 <MenuIcon />
               </button>
@@ -371,69 +401,28 @@ export default function App() {
 
   return (
     <main className="cmn-login">
-      <section className="cmn-login__visual" aria-label="Identidade Coletivo Mulheres Negras">
-        <img
-          src={casaDasPretasHero}
-          alt=""
-          className="cmn-login__bg-photo"
-          aria-hidden="true"
-        />
-        <div className="cmn-login__bg-overlay" aria-hidden="true" />
-
-        <div className="cmn-login__visual-top">
+      <section className="cmn-login__shell" aria-label="Formulário de acesso administrativo">
+        <div className="cmn-login__brand">
           <img
-            src={logoBranca}
+            src={logoPreta}
             alt="Coletivo Mulheres Negras da Periferia"
-            className="cmn-login__brand-logo"
+            className="cmn-login__logo"
           />
-          <span className="cmn-login__pill">
-            <span className="cmn-login__pill-dot" aria-hidden="true" />
-            Painel Editorial
+          <span className="cmn-login__badge">
+            <span className="cmn-login__badge-dot" aria-hidden="true" />
+            Painel Editorial • Casa das Pretas
           </span>
         </div>
 
-        <div className="cmn-login__visual-bottom">
-          <span className="cmn-login__visual-eyebrow">
-            <span aria-hidden="true">〰</span>
-            <span>CASA DAS PRETAS • GESTÃO DE CONTEÚDO</span>
-          </span>
-
-          <h1 className="cmn-login__visual-title">
-            A voz do território
-            <br />
-            em <span className="cmn-login__visual-highlight">movimento.</span>
-          </h1>
-
-          <p className="cmn-login__visual-desc">
-            Espaço exclusivo da equipe para publicar notícias, atualizar imagens e manter viva a
-            memória digital do Coletivo Mulheres Negras da Periferia.
-          </p>
-
-          <div className="cmn-login__visual-footer">
-            <span className="cmn-login__diamond" aria-hidden="true" />
-            <span>Coroadinho • São Luís - MA</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="cmn-login__panel" aria-label="Formulário de acesso administrativo">
         <div className="cmn-login__card">
           <div className="cmn-login__card-accent" aria-hidden="true" />
-
-          <div className="cmn-login__mobile-brand">
-            <img
-              src={logoPreta}
-              alt="Coletivo Mulheres Negras da Periferia"
-              className="cmn-login__mobile-logo"
-            />
-          </div>
 
           <header className="cmn-login__heading">
             <span className="cmn-login__eyebrow">
               <span aria-hidden="true">〰</span>
               <span>ACESSO RESTRITO</span>
             </span>
-            <h2 className="cmn-login__title">Entrar no painel</h2>
+            <h1 className="cmn-login__title">Entrar no painel</h1>
             <p className="cmn-login__desc">
               Use suas credenciais autorizadas para gerenciar o site oficial.
             </p>
@@ -517,6 +506,11 @@ export default function App() {
             <span>Acesso exclusivo à equipe administrativa autorizada.</span>
           </footer>
         </div>
+
+        <p className="cmn-login__meta">
+          <span className="cmn-login__diamond" aria-hidden="true" />
+          <span>Coroadinho • São Luís - MA</span>
+        </p>
       </section>
     </main>
   )
