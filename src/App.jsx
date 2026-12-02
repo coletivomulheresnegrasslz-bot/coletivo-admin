@@ -1,8 +1,10 @@
+
 import { useEffect, useState } from 'react'
 import { useAuth } from './context/AuthContext'
 import logoBranca from './assets/logomarca.png'
 import logoPreta from './assets/logo-preta.png'
 import './App.css'
+import NewsManager from './components/NewsManager'
 
 const NAV_SECTIONS = [
   {
@@ -394,6 +396,8 @@ export default function App() {
                   </article>
                 </section>
               </>
+            ) : activeSection === 'noticias' ? (
+              <NewsManager />
             ) : (
               <section className="cmn-dash__module-box">
                 <span className="cmn-dash__module-pill">
