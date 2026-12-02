@@ -5,6 +5,7 @@ import logoBranca from './assets/logomarca.png'
 import logoPreta from './assets/logo-preta.png'
 import './App.css'
 import NewsManager from './components/NewsManager'
+import TeamManager from './components/TeamManager'
 
 const NAV_SECTIONS = [
   {
@@ -398,6 +399,8 @@ export default function App() {
               </>
             ) : activeSection === 'noticias' ? (
               <NewsManager />
+            ) : activeSection === 'equipe' ? (
+              <TeamManager />
             ) : (
               <section className="cmn-dash__module-box">
                 <span className="cmn-dash__module-pill">
