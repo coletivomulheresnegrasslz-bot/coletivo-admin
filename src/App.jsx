@@ -202,13 +202,23 @@ export default function App() {
     setError('')
     setSubmitting(true)
 
-    const { error: authError } = await signIn(email.trim(), password)
+    try {
+      const { error: authError } = await signIn(email.trim(), password)
 
-    if (authError) {
-      setError('E-mail ou senha inválidos. Verifique suas credenciais e tente novamente.')
+      if (authError) {
+        if (authError.message === 'Usuário sem autorização administrativa.') {
+          setError('Seu usuário não possui autorização para acessar o painel administrativo.')
+        } else if (authError.message?.includes('Invalid login credentials')) {
+          setError('E-mail ou senha inválidos. Verifique suas credenciais e tente novamente.')
+        } else {
+          setError('Não foi possível verificar sua autorização. Tente novamente.')
+        }
+      }
+    } catch {
+      setError('Ocorreu um erro inesperado. Tente novamente.')
+    } finally {
+      setSubmitting(false)
     }
-
-    setSubmitting(false)
   }
 
   if (loading) {
