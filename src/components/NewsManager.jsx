@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
     createNews,
     deleteNews,
@@ -33,6 +33,47 @@ function formatDate(date) {
     return new Date(`${date}T12:00:00`).toLocaleDateString('pt-BR')
 }
 
+function TrashAlertIcon() {
+    return (
+        <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M3 6h18" />
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            <line x1="10" x2="10" y1="11" y2="17" />
+            <line x1="14" x2="14" y1="11" y2="17" />
+        </svg>
+    )
+}
+
+function ModalCloseIcon() {
+    return (
+        <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <line x1="18" x2="6" y1="6" y2="18" />
+            <line x1="6" x2="18" y1="6" y2="18" />
+        </svg>
+    )
+}
+
 export default function NewsManager() {
     const [news, setNews] = useState([])
     const [loading, setLoading] = useState(true)
@@ -45,6 +86,9 @@ export default function NewsManager() {
     const [form, setForm] = useState(EMPTY_FORM)
     const [imageFile, setImageFile] = useState(null)
     const [imageInputKey, setImageInputKey] = useState(0)
+    const [deleteTarget, setDeleteTarget] = useState(null)
+    const [deleting, setDeleting] = useState(false)
+    const cancelDeleteButtonRef = useRef(null)
 
     async function loadNews() {
         setLoading(true)
@@ -64,6 +108,27 @@ export default function NewsManager() {
     useEffect(() => {
         loadNews()
     }, [])
+
+    useEffect(() => {
+        if (!deleteTarget) return undefined
+
+        cancelDeleteButtonRef.current?.focus()
+        const previousOverflow = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+
+        function handleKeyDown(event) {
+            if (event.key === 'Escape' && !deleting) {
+                setDeleteTarget(null)
+            }
+        }
+
+        window.addEventListener('keydown', handleKeyDown)
+
+        return () => {
+            document.body.style.overflow = previousOverflow
+            window.removeEventListener('keydown', handleKeyDown)
+        }
+    }, [deleteTarget, deleting])
 
     const filteredNews = useMemo(() => {
         return news.filter((item) => {
@@ -240,13 +305,20 @@ export default function NewsManager() {
         }
     }
 
-    async function handleDelete(item) {
-        const confirmed = window.confirm(
-            `Tem certeza que deseja excluir "${item.title}"? Essa ação não poderá ser desfeita.`
-        )
+    function openDeleteModal(item) {
+        setDeleteTarget(item)
+    }
 
-        if (!confirmed) return
+    function closeDeleteModal() {
+        if (deleting) return
+        setDeleteTarget(null)
+    }
 
+    async function confirmDelete() {
+        if (!deleteTarget || deleting) return
+
+        const item = deleteTarget
+        setDeleting(true)
         setError('')
         setSuccess('')
 
@@ -257,11 +329,15 @@ export default function NewsManager() {
                 resetForm()
             }
 
+            setDeleteTarget(null)
             setSuccess('Notícia excluída com sucesso!')
             await loadNews()
         } catch (err) {
             console.error(err)
+            setDeleteTarget(null)
             setError(err.message || 'Não foi possível excluir a notícia.')
+        } finally {
+            setDeleting(false)
         }
     }
 
@@ -574,7 +650,7 @@ export default function NewsManager() {
                                             <button
                                                 type="button"
                                                 className="news-manager__delete"
-                                                onClick={() => handleDelete(item)}
+                                                onClick={() => openDeleteModal(item)}
                                             >
                                                 Excluir
                                             </button>
@@ -594,6 +670,86 @@ export default function NewsManager() {
                     </div>
                 )}
             </section>
+
+            {deleteTarget && (
+                <div
+                    className="news-manager__modal-backdrop"
+                    onClick={closeDeleteModal}
+                >
+                    <div
+                        className="news-manager__modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="delete-news-modal-title"
+                        aria-describedby="delete-news-modal-desc"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <div className="news-manager__modal-accent" aria-hidden="true" />
+
+                        <div className="news-manager__modal-top">
+                            <div className="news-manager__modal-icon">
+                                <TrashAlertIcon />
+                            </div>
+
+                            <button
+                                type="button"
+                                className="news-manager__modal-close"
+                                onClick={closeDeleteModal}
+                                disabled={deleting}
+                                aria-label="Fechar janela de confirmação"
+                            >
+                                <ModalCloseIcon />
+                            </button>
+                        </div>
+
+                        <div className="news-manager__modal-body">
+                            <span className="news-manager__modal-eyebrow">
+                                Confirmar exclusão
+                            </span>
+                            <h3
+                                id="delete-news-modal-title"
+                                className="news-manager__modal-title"
+                            >
+                                Deseja excluir a notícia?
+                            </h3>
+                            <p
+                                id="delete-news-modal-desc"
+                                className="news-manager__modal-desc"
+                            >
+                                Essa ação remove a matéria permanentemente e não poderá ser desfeita.
+                            </p>
+
+                            <div className="news-manager__modal-preview">
+                                <strong>{deleteTarget.title}</strong>
+                                {deleteTarget.source && (
+                                    <span>Fonte: {deleteTarget.source}</span>
+                                )}
+                            </div>
+                        </div>
+
+                        <div className="news-manager__modal-actions">
+                            <button
+                                ref={cancelDeleteButtonRef}
+                                type="button"
+                                className="news-manager__modal-btn news-manager__modal-btn--no"
+                                onClick={closeDeleteModal}
+                                disabled={deleting}
+                            >
+                                Não
+                            </button>
+
+                            <button
+                                type="button"
+                                className="news-manager__modal-btn news-manager__modal-btn--yes"
+                                onClick={confirmDelete}
+                                disabled={deleting}
+                            >
+                                {deleting ? 'Excluindo...' : 'Sim'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </section>
     )
 }
