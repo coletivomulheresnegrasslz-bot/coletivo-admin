@@ -7,6 +7,7 @@ import './App.css'
 import NewsManager from './components/NewsManager'
 import TeamManager from './components/TeamManager'
 import PartnersManager from './components/PartnersManager'
+import ImpactManager from './components/ImpactManager'
 
 const NAV_SECTIONS = [
   {
@@ -404,6 +405,8 @@ export default function App() {
               <TeamManager />
             ) : activeSection === 'parceiros' ? (
               <PartnersManager />
+            ) : activeSection === 'impacto' ? (
+              <ImpactManager />
             ) : (
               <section className="cmn-dash__module-box">
                 <span className="cmn-dash__module-pill">
