@@ -13,7 +13,6 @@ const NAV_SECTIONS = [
   {
     id: 'visao-geral',
     label: 'Visão Geral',
-    tag: null,
     title: 'Visão Geral do Painel',
     description:
       'Acompanhe o status da sua sessão e acesse os módulos editoriais do site do Coletivo Mulheres Negras da Periferia.',
@@ -21,8 +20,6 @@ const NAV_SECTIONS = [
   {
     id: 'noticias',
     label: 'Notícias',
-    tag: 'Fase 1',
-    isNext: true,
     title: 'Gerenciador de Notícias (Na Mídia)',
     description:
       'Cadastre, edite, publique e exclua matérias com upload automático de foto otimizada em WebP para a Home e para a página /noticias.',
@@ -30,7 +27,6 @@ const NAV_SECTIONS = [
   {
     id: 'equipe',
     label: 'Equipe',
-    tag: 'Fase 2',
     title: 'Equipe do Coletivo',
     description:
       'Gerencie os integrantes dos núcleos Diretor, Gestor e Operacional exibidos no carrossel da página Nosso Propósito.',
@@ -38,7 +34,6 @@ const NAV_SECTIONS = [
   {
     id: 'parceiros',
     label: 'Apoiadores e Parceiros',
-    tag: 'Fase 2',
     title: 'Apoiadores e Parceiros',
     description:
       'Atualize as marcas, logos e ordem de exibição da faixa de Apoiadores e Parceiros na página inicial.',
@@ -46,18 +41,44 @@ const NAV_SECTIONS = [
   {
     id: 'impacto',
     label: 'Impacto e Prêmios',
-    tag: 'Fase 2',
     title: 'Impacto e Reconhecimentos',
     description:
       'Atualize indicadores de atendimento, marcos, lançamentos e certificados oficiais da página Impacto e Reconhecimentos.',
   },
+]
+
+const OVERVIEW_MODULES = [
   {
-    id: 'transparencia',
-    label: 'Transparência',
-    tag: 'Fase 2',
-    title: 'Portal da Transparência',
+    id: 'noticias',
+    eyebrow: 'Aba lateral • Na Mídia',
+    title: 'Notícias',
     description:
-      'Publique relatórios anuais, atas, certidões e prestações de contas no Portal da Transparência.',
+      'Cadastre e edite notícias externas ou publicações próprias com foto otimizada em WebP, controle de rascunhos e publicação imediata na Home e em /noticias.',
+    icon: 'news',
+  },
+  {
+    id: 'equipe',
+    eyebrow: 'Aba lateral • Nosso Propósito',
+    title: 'Equipe',
+    description:
+      'Gerencie os integrantes dos núcleos Diretor, Gestor e Operacional, ajustando fotografias, enquadramento, ordem de exibição e ativação no carrossel do site.',
+    icon: 'team',
+  },
+  {
+    id: 'parceiros',
+    eyebrow: 'Aba lateral • Página Inicial',
+    title: 'Apoiadores e Parceiros',
+    description:
+      'Cadastre e organize novos apoiadores e parceiros na página inicial, com logotipo transparente em WebP, controle de altura, link opcional, ordem e situação.',
+    icon: 'partners',
+  },
+  {
+    id: 'impacto',
+    eyebrow: 'Aba lateral • Impacto e Reconhecimentos',
+    title: 'Impacto e Prêmios',
+    description:
+      'Atualize os indicadores de impacto, os marcos e lançamentos institucionais e os prêmios com certificados oficiais exibidos na página de Impacto.',
+    icon: 'impact',
   },
 ]
 
@@ -167,14 +188,43 @@ function NewspaperIcon() {
   )
 }
 
-function LayersIcon() {
+function UsersIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
-      <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
-      <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
     </svg>
   )
+}
+
+function HandshakeIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+      <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+      <path d="m21 3 1 11h-2" />
+      <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+      <path d="M3 4h8" />
+    </svg>
+  )
+}
+
+function AwardIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+      <circle cx="12" cy="8" r="6" />
+    </svg>
+  )
+}
+
+function OverviewModuleIcon({ type }) {
+  if (type === 'team') return <UsersIcon />
+  if (type === 'partners') return <HandshakeIcon />
+  if (type === 'impact') return <AwardIcon />
+  return <NewspaperIcon />
 }
 
 export default function App() {
@@ -291,14 +341,6 @@ export default function App() {
                 }}
               >
                 <span className="cmn-dash__nav-left">{item.label}</span>
-                {item.tag && (
-                  <span
-                    className={`cmn-dash__nav-tag${item.isNext ? ' cmn-dash__nav-tag--next' : ''
-                      }`}
-                  >
-                    {item.tag}
-                  </span>
-                )}
               </button>
             ))}
           </nav>
@@ -361,42 +403,29 @@ export default function App() {
                   </p>
                 </section>
 
-                <section className="cmn-dash__grid" aria-label="Resumo do painel">
-                  <article className="cmn-dash__card">
-                    <div className="cmn-dash__card-icon">
-                      <NewspaperIcon />
-                    </div>
-                    <span className="cmn-dash__card-eyebrow">Fase 1 • Prioridade</span>
-                    <h2 className="cmn-dash__card-title">Notícias com foto</h2>
-                    <p className="cmn-dash__card-desc">
-                      Publicação de matérias com compressão automática para WebP, rascunhos e
-                      atualização imediata na Home e em /noticias.
-                    </p>
-                  </article>
-
-                  <article className="cmn-dash__card">
-                    <div className="cmn-dash__card-icon">
-                      <ShieldIcon />
-                    </div>
-                    <span className="cmn-dash__card-eyebrow">Segurança ativa</span>
-                    <h2 className="cmn-dash__card-title">Acesso protegido</h2>
-                    <p className="cmn-dash__card-desc">
-                      Autenticação via Supabase Auth, painel separado do site público e controle
-                      por regras RLS no banco de dados.
-                    </p>
-                  </article>
-
-                  <article className="cmn-dash__card">
-                    <div className="cmn-dash__card-icon">
-                      <LayersIcon />
-                    </div>
-                    <span className="cmn-dash__card-eyebrow">Expansão gradual</span>
-                    <h2 className="cmn-dash__card-title">Próximos módulos</h2>
-                    <p className="cmn-dash__card-desc">
-                      Equipe, Apoiadores e Parceiros, Impacto e Reconhecimentos e documentos do
-                      Portal da Transparência entram na Fase 2.
-                    </p>
-                  </article>
+                <section className="cmn-dash__grid" aria-label="Guia das abas do painel">
+                  {OVERVIEW_MODULES.map((moduleItem) => (
+                    <article key={moduleItem.id} className="cmn-dash__card">
+                      <div className="cmn-dash__card-icon">
+                        <OverviewModuleIcon type={moduleItem.icon} />
+                      </div>
+                      <span className="cmn-dash__card-eyebrow">
+                        {moduleItem.eyebrow}
+                      </span>
+                      <h2 className="cmn-dash__card-title">{moduleItem.title}</h2>
+                      <p className="cmn-dash__card-desc">
+                        {moduleItem.description}
+                      </p>
+                      <button
+                        type="button"
+                        className="cmn-dash__card-link"
+                        onClick={() => setActiveSection(moduleItem.id)}
+                      >
+                        <span>Abrir {moduleItem.title}</span>
+                        <ArrowUpRightIcon />
+                      </button>
+                    </article>
+                  ))}
                 </section>
               </>
             ) : activeSection === 'noticias' ? (
