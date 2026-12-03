@@ -6,6 +6,7 @@ import logoPreta from './assets/logo-preta.png'
 import './App.css'
 import NewsManager from './components/NewsManager'
 import TeamManager from './components/TeamManager'
+import PartnersManager from './components/PartnersManager'
 
 const NAV_SECTIONS = [
   {
@@ -401,6 +402,8 @@ export default function App() {
               <NewsManager />
             ) : activeSection === 'equipe' ? (
               <TeamManager />
+            ) : activeSection === 'parceiros' ? (
+              <PartnersManager />
             ) : (
               <section className="cmn-dash__module-box">
                 <span className="cmn-dash__module-pill">
