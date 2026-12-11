@@ -8,6 +8,7 @@ import NewsManager from './components/NewsManager'
 import TeamManager from './components/TeamManager'
 import PartnersManager from './components/PartnersManager'
 import ImpactManager from './components/ImpactManager'
+import TransparencyManager from './components/TransparencyManager'
 
 const NAV_SECTIONS = [
   {
@@ -45,6 +46,13 @@ const NAV_SECTIONS = [
     description:
       'Atualize indicadores de atendimento, marcos, lançamentos e certificados oficiais da página Impacto e Reconhecimentos.',
   },
+  {
+    id: 'transparencia',
+    label: 'Transparência',
+    title: 'Portal da Transparência',
+    description:
+      'Cadastre, edite, publique e exclua documentos oficiais em PDF nas categorias do Portal da Transparência com visualização e download por links temporários.',
+  },
 ]
 
 const OVERVIEW_MODULES = [
@@ -79,6 +87,14 @@ const OVERVIEW_MODULES = [
     description:
       'Atualize os indicadores de impacto, os marcos e lançamentos institucionais e os prêmios com certificados oficiais exibidos na página de Impacto.',
     icon: 'impact',
+  },
+  {
+    id: 'transparencia',
+    eyebrow: 'Aba lateral • Portal da Transparência',
+    title: 'Transparência',
+    description:
+      'Gerencie documentos institucionais em PDF de Estatuto Social, Atas, Relatórios e Balanços, controlando publicação, ordem e links temporários de acesso.',
+    icon: 'transparency',
   },
 ]
 
@@ -220,10 +236,23 @@ function AwardIcon() {
   )
 }
 
+function FileTextIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M10 9H8" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
+    </svg>
+  )
+}
+
 function OverviewModuleIcon({ type }) {
   if (type === 'team') return <UsersIcon />
   if (type === 'partners') return <HandshakeIcon />
   if (type === 'impact') return <AwardIcon />
+  if (type === 'transparency') return <FileTextIcon />
   return <NewspaperIcon />
 }
 
@@ -436,6 +465,8 @@ export default function App() {
               <PartnersManager />
             ) : activeSection === 'impacto' ? (
               <ImpactManager />
+            ) : activeSection === 'transparencia' ? (
+              <TransparencyManager />
             ) : (
               <section className="cmn-dash__module-box">
                 <span className="cmn-dash__module-pill">
