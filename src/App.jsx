@@ -93,7 +93,7 @@ const OVERVIEW_MODULES = [
     eyebrow: 'Aba lateral • Portal da Transparência',
     title: 'Transparência',
     description:
-      'Gerencie documentos institucionais em PDF de Estatuto Social, Atas, Relatórios e Balanços, controlando publicação, ordem e links temporários de acesso.',
+      'Gerencie documentos institucionais em PDF de Estatuto Social, Atas, Relatórios, Balanços e Publicações e editais, controlando publicação, ordem e links temporários de acesso.',
     icon: 'transparency',
   },
 ]

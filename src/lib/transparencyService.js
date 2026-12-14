@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { PUBLICACOES_E_EDITAIS_CONFIG } from './publicacoes-e-editais'
 import {
     DEFAULT_SIGNED_URL_TTL_SECONDS,
     MAX_TRANSPARENCY_PDF_BYTES,
@@ -45,6 +46,12 @@ export const TRANSPARENCY_CATEGORIES = [
         label: 'Balanços e demonstrativos contábeis',
         description:
             'Balanços patrimoniais, demonstrativos financeiros e peças contábeis.',
+    },
+    {
+        value: PUBLICACOES_E_EDITAIS_CONFIG.value,
+        number: PUBLICACOES_E_EDITAIS_CONFIG.number,
+        label: PUBLICACOES_E_EDITAIS_CONFIG.label,
+        description: PUBLICACOES_E_EDITAIS_CONFIG.description,
     },
 ]
 
@@ -122,13 +129,19 @@ function normalizeTitle(value) {
     return trimmed
 }
 
+function formatCategoryLabels() {
+    const labels = TRANSPARENCY_CATEGORIES.map((item) => item.label)
+    if (labels.length <= 1) return labels[0] || ''
+    return `${labels.slice(0, -1).join(', ')} ou ${labels[labels.length - 1]}`
+}
+
 function validateCategory(value) {
     const normalized =
         typeof value === 'string' ? value.trim().toLowerCase() : ''
 
     if (!ALLOWED_TRANSPARENCY_CATEGORIES.includes(normalized)) {
         throw new Error(
-            'Categoria inválida. Selecione Estatuto Social, Atas, Relatórios ou Balanços e demonstrativos contábeis.'
+            `Categoria inválida. Selecione ${formatCategoryLabels()}.`
         )
     }
 

@@ -1249,9 +1249,9 @@ export default function TransparencyManager() {
 
                     <p>
                         Gerencie os documentos institucionais em PDF exibidos na
-                        página pública de Transparência, organizados nas quatro
-                        categorias oficiais com armazenamento privado e acesso
-                        por URLs temporárias.
+                        página pública de Transparência, organizados nas{' '}
+                        {TRANSPARENCY_CATEGORIES.length} categorias oficiais com
+                        armazenamento privado e acesso por URLs temporárias.
                     </p>
                 </div>
 
@@ -1290,7 +1290,10 @@ export default function TransparencyManager() {
                 <article className="transparency-manager__stat">
                     <span>Total cadastrados</span>
                     <strong>{documents.length}</strong>
-                    <small>Documentos nas 4 categorias oficiais</small>
+                    <small>
+                        Documentos nas {TRANSPARENCY_CATEGORIES.length}{' '}
+                        categorias oficiais
+                    </small>
                 </article>
 
                 <article className="transparency-manager__stat">
@@ -1719,9 +1722,9 @@ export default function TransparencyManager() {
                     <div>
                         <h2>Documentos cadastrados</h2>
                         <p>
-                            Organizados nas quatro categorias oficiais do Portal
-                            da Transparência, incluindo documentos publicados e
-                            rascunhos.
+                            Organizados nas {TRANSPARENCY_CATEGORIES.length}{' '}
+                            categorias oficiais do Portal da Transparência,
+                            incluindo documentos publicados e rascunhos.
                         </p>
                     </div>
 
@@ -1784,8 +1787,9 @@ export default function TransparencyManager() {
                         <strong>Nenhum documento cadastrado ainda.</strong>
                         <p>
                             Utilize o formulário acima para enviar o primeiro
-                            PDF oficial em Estatuto Social, Atas, Relatórios ou
-                            Balanços e demonstrativos contábeis.
+                            PDF oficial em Estatuto Social, Atas, Relatórios,
+                            Balanços e demonstrativos contábeis ou Publicações
+                            e editais.
                         </p>
                     </div>
                 ) : totalFilteredCount === 0 ? (
